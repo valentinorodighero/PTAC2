@@ -3,6 +3,7 @@ import {books, genres} from "./data/books";
 import Header from "./components/Header";
 import FilterBar from "./components/FilterBar";
 import BookGrid from "./components/BookGrid";
+import LoanPanel from "./components/LoanPanel";
 
 export default function App() {
   const [generoAtivo, setGeneroAtivo] = useState("Todos");
@@ -18,6 +19,11 @@ export default function App() {
     setEmprestimos((emprestimosAtuais) => [...emprestimosAtuais, book]);
   }
 
+  function handleDevolver(bookId) {
+    setEmprestimos((emprestimosAtuais) =>
+      emprestimosAtuais.filter((book) => book.id !== bookId));
+  }
+
   return (
     <div className=
       "min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-white">
@@ -30,7 +36,10 @@ export default function App() {
         <BookGrid
           books={livrosFiltrados}
           emprestimos={emprestimos}
-          onEmprestar={handleEmprestar} />
+          onEmprestar={handleEmprestar}/>
+        <LoanPanel
+          emprestimos={emprestimos}
+          onDevolver={handleDevolver} />
       </main>
     </div>
   );

@@ -24,7 +24,7 @@ export default function BookCard({ book, emprestado, onEmprestar }) {
                     <p>Páginas: {book.pages}</p>
                 </div>
 
-                <Button className="w-full" onClick={onEmprestar} disabled={indisponivel}>
+                <Button className="w-full" onClick={() => onEmprestar(book)} disabled={indisponivel}>
                     {emprestado ? "Emprestado" : book.available ? "Emprestar" : "Indisponível"}
                 </Button>
             </CardContent>
