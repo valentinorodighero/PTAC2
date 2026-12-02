@@ -15,7 +15,7 @@ export default function ActivityPanel() {
     }, []);
 
     return (
-        <Card>
+        <Card className="border-green-200 bg-green-100 dark:border-green-800 dark:bg-green-900">
             <CardHeader>
                 <CardTitle>Histórico de Atividades</CardTitle>
             </CardHeader>

@@ -3,14 +3,14 @@ import { Button } from "@/components/ui/button";
 
 export default function LoanPanel({ emprestimos, onDevolver }) {
     return (
-        <Card>
+        <Card className="border-green-200 bg-green-100 dark:border-green-800 dark:bg-green-900">
             <CardHeader>
                 <CardTitle>Meus empréstimos</CardTitle>
             </CardHeader>
 
             <CardContent>
                 {emprestimos.length === 0 ? (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-green-500">
                         Você ainda não possui livros emprestados.
                     </p>
                 ) : (
@@ -20,10 +20,11 @@ export default function LoanPanel({ emprestimos, onDevolver }) {
                                 className="flex flex-col justify-between gap-2 border-b pb-3 sm:flex-row sm:items-center">
                                 <div>
                                     <p className="font-medium">{book.title}</p>
-                                    <p className="text-sm text-gray-500">{book.author}</p>
+                                    <p className="text-sm text-green-500">{book.author}</p>
                                 </div>
                                 <Button
                                     variant="outline"
+                                    className="border-green-300 text-green-800 hover:bg-green-100 dark:border-green-700 dark:text-green-100 dark:hover:bg-green-800"
                                     onClick={() => onDevolver(book.id)}>
                                     Devolver
                                 </Button>

@@ -33,7 +33,7 @@ export default function ReservationForm({ onReservation }) {
     }
 
     return (
-        <Card>
+        <Card className="border-green-200 bg-green-100 dark:border-green-800 dark:bg-green-900">
             <CardHeader>
                 <CardTitle>Reservar um Livro</CardTitle>
             </CardHeader>
@@ -44,12 +44,15 @@ export default function ReservationForm({ onReservation }) {
                         type="email"
                         placeholder="Digite seu email"
                         value={email}
+                        className="w-full border-green-300 focus-visible:ring-green-500 dark:border-green-700"
                         onChange={(e) => setEmail(e.target.value)}/>
 
                     {erro && <p className="text-sm text-red-600">{erro}</p>}
                     {sucesso && <p className="text-sm text-green-600">{sucesso}</p>}
                     
-                    <Button type="submit">Reservar</Button>
+                    <Button type="submit" className="bg-green-700 text-white hover:bg-green-800">
+                        Reservar
+                    </Button>
                 </form>
             </CardContent>
         </Card>

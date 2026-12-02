@@ -13,6 +13,7 @@ export default function App() {
   const [emprestimos, setEmprestimos] = useState([]);
   const livrosFiltrados = generoAtivo === "Todos" ? books : books.filter(
     (book) => book.genre === generoAtivo);
+  const [temaEscuro, setTemaEscuro] = useState(false);
   
   function handleEmprestar(book) {
     const jaEmprestado = emprestimos.some((emprestimo) => emprestimo.id === book.id);
@@ -39,24 +40,29 @@ export default function App() {
   }
 
   return (
-    <div className=
-      "min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-white">
-      <Header emprestimosCount={emprestimos.length} />
-      <main className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
-        <FilterBar
-          genres={genres}
-          generoAtivo={generoAtivo}
-          onGenreChange={setGeneroAtivo} />
-        <BookGrid
-          books={livrosFiltrados}
-          emprestimos={emprestimos}
-          onEmprestar={handleEmprestar}/>
-        <LoanPanel
-          emprestimos={emprestimos}
-          onDevolver={handleDevolver} />
-        <ReservationForm onReservation={handleReservation} />
-        <ActivityPanel />
-      </main>
+    <div className= {temaEscuro ? "dark" : "-"}>
+      <div className=
+       {"min-h-screen bg-green-200 text-green-950 dark:bg-green-800 dark:text-green-200"}>
+        <Header 
+          emprestimosCount={emprestimos.length} 
+          temaEscuro={temaEscuro}
+          onToggleTema={() => setTemaEscuro((atual) => !atual)} />
+        <main className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
+          <FilterBar
+            genres={genres}
+            generoAtivo={generoAtivo}
+            onGenreChange={setGeneroAtivo} />
+          <BookGrid
+            books={livrosFiltrados}
+            emprestimos={emprestimos}
+            onEmprestar={handleEmprestar}/>
+          <LoanPanel
+            emprestimos={emprestimos}
+            onDevolver={handleDevolver} />
+          <ReservationForm onReservation={handleReservation} />
+          <ActivityPanel />
+        </main>
+      </div>
     </div>
   );
 }
