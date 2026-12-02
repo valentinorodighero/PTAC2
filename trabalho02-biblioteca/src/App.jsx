@@ -7,6 +7,7 @@ import LoanPanel from "./components/LoanPanel";
 import ReservationForm from "./components/ReservationForm";
 import ActivityPanel from "./components/ActivityPanel";
 import { emit } from "./lib/EventBus";
+import Footer from "./components/Footer";
 
 export default function App() {
   const [generoAtivo, setGeneroAtivo] = useState("Todos");
@@ -62,6 +63,7 @@ export default function App() {
           <ReservationForm onReservation={handleReservation} />
           <ActivityPanel />
         </main>
+        <Footer />
       </div>
     </div>
   );
