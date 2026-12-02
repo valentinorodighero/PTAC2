@@ -4,6 +4,9 @@ import Header from "./components/Header";
 import FilterBar from "./components/FilterBar";
 import BookGrid from "./components/BookGrid";
 import LoanPanel from "./components/LoanPanel";
+import ReservationForm from "./components/ReservationForm";
+import ActivityPanel from "./components/ActivityPanel";
+import { emit } from "./lib/EventBus";
 
 export default function App() {
   const [generoAtivo, setGeneroAtivo] = useState("Todos");
@@ -17,11 +20,22 @@ export default function App() {
       return;
     }
     setEmprestimos((emprestimosAtuais) => [...emprestimosAtuais, book]);
+    emit("activity", `Empréstimo realizado: ${book.title}`);
   }
 
   function handleDevolver(bookId) {
+    const book = emprestimos.find((emprestimo) => emprestimo.id === bookId);
+    if (!book) {
+      return;
+    }
+    
     setEmprestimos((emprestimosAtuais) =>
       emprestimosAtuais.filter((book) => book.id !== bookId));
+    emit("activity", `Livro devolvido: ${book.title}`);
+  }
+
+  function handleReservation(email) {
+    emit("activity", `Reserva solicitada por: ${email}`);
   }
 
   return (
@@ -40,6 +54,8 @@ export default function App() {
         <LoanPanel
           emprestimos={emprestimos}
           onDevolver={handleDevolver} />
+        <ReservationForm onReservation={handleReservation} />
+        <ActivityPanel />
       </main>
     </div>
   );
